@@ -1,4 +1,4 @@
-## [base64Captcha golang包快速生成base64编码图片验证码](https://github.com/mojocn/base64Captcha)
+## [base64Captcha golang包快速生成base64验证码](https://github.com/mojocn/base64Captcha)
 #### 为什么base64图片 for RESTful 服务
       Data URIs 支持大部分浏览器,IE8之后也支持.
       小图片使用base64响应对于RESTful服务来说更便捷
