@@ -109,6 +109,8 @@ func newsBot() error {
 		}`
 		body := fmt.Sprintf(formt, content)
 		jsonValue := []byte(body)
+                //发送消息到钉钉群使用webhook
+                //xiang见钉钉文档 https://open-doc.dingtalk.com/docs/doc.htm?spm=a219a.7629140.0.0.karFPe&treeId=257&articleId=105735&docType=1
 		resp, err := http.Post(dingdingURL, "application/json", bytes.NewBuffer(jsonValue))
 		if (err != nil) {
 			return err
