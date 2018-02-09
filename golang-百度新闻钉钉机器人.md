@@ -39,7 +39,7 @@ const (
 func init() {
 	redisClient = redis.NewClient(&redis.Options{
 		Addr:     "127.0.0.1:6379",
-		Password: "8796534shdjq384wejgkguiern", // redis password
+		Password: "ddfrfgtre4353252", // redis password
 		DB:       0,                            // redis 数据库ID
 	})
 }
