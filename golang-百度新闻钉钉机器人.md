@@ -61,7 +61,7 @@ func newsBot() error {
 	if err != nil {
 		return nil
 	}
-        //使用redis pipelien 减少redis连接数
+        //使用redis pipeline 减少redis连接数
 	pipe := redisClient.Pipeline()
 	// 使用selector xpath 语法获取有用信息
         // 储存新闻到redis中 newsList
@@ -121,7 +121,7 @@ func newsBot() error {
 	return nil
 }
 ```
-`func newBot`函数完成
+`func newsBot`函数完成
 ## 4. 设置定时任务
 ```
 func main() {
@@ -131,15 +131,15 @@ func main() {
 	//创建定时任务
         //每天 8点 13点 18点 自动执行爬虫和机器人
         // 
-	dingdingNewBot := toolbox.NewTask("dingding-news-bot", "0 0 8,13,18 * * *", newsBot)
-	//dingdingNewBot := toolbox.NewTask("dingding-news-bot", "0 40 */1 * * *", newsBot)
-	//err := dingdingNewBot.Run()
+	dingdingNewsBot := toolbox.NewTask("dingding-news-bot", "0 0 8,13,18 * * *", newsBot)
+	//dingdingNewsBot := toolbox.NewTask("dingding-news-bot", "0 40 */1 * * *", newsBot)
+	//err := dingdingNewsBot.Run()
 	//检测定时任务
 	// if err != nil {
 	// 	log.Fatal(err)
 	// }
 	//添加定时任务
-	toolbox.AddTask("dingding-news-bot", dingdingNewBot)
+	toolbox.AddTask("dingding-news-bot", dingdingNewsBot)
 	//启动定时任务
 	toolbox.StartTask()
 	defer toolbox.StopTask()
