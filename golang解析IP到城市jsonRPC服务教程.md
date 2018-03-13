@@ -14,7 +14,7 @@
 
  **返回示例**
 
-``` 
+``` go
 {
     "code": 1,
     "data": {
@@ -48,7 +48,8 @@
 > * 方法必须由两个参数，必须是输出类型或者是内建类型 (the method has two arguments, both exported or builtin types)
 > * 方法的第二个参数是指针类型 (the method's second argument is a pointer)
 > * 方法返回类型为 error (the method has return type error)
-```
+
+```go
 package main
 
 import (
@@ -131,7 +132,8 @@ func checkError(err error) {
 
 ```
 ### PHP-jsonRPC客户端
-```php
+
+```go
 
 
 class JsonRPC
