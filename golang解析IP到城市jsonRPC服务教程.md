@@ -30,7 +30,7 @@
 }
 ```
 
-> json_rpc 地址: `121.40.238.123`(IP地址更快) `api.turboes.com`  端口: `3344`
+> json_rpc `tcp` 地址: `121.40.238.123`(IP地址更快) `api.turboes.com`  端口: `3344`
 
 
 ***
