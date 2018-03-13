@@ -132,9 +132,10 @@ func checkError(err error) {
 ### PHP-jsonRPC客户端
 ```php
 
+
 class JsonRPC
 {
-    private $conn;
+    public $conn;
 
     function __construct($host, $port)
     {
@@ -159,12 +160,14 @@ class JsonRPC
                 'id' => 0,
             )) . "\n");
         if ($err === false) {
+            fclose($this->conn);
             $obj->info = "jsonRPC发送参数失败!请检查自己的rpc-client代码";
             return $obj;
         }
 
         stream_set_timeout($this->conn, 0, 3000);
         $line = fgets($this->conn);
+        fclose($this->conn);
         if ($line === false) {
             $obj->info = "jsonRPC返回消息为空!请检查自己的rpc-client代码";
             return $obj;
