@@ -215,7 +215,7 @@ func main() {
 	var res Response
 	err = client.Call("Ip2addr.Address", Agrs{"219.140.227.235"}, &res)
 	if err != nil {
-		log.Fatal("arith error:", err)
+		log.Fatal("ip2addr error:", err)
 	}
 	fmt.Println(res)
 
