@@ -154,7 +154,7 @@ class JsonRPC
         $obj->code = 0;
 
         if (!$this->conn) {
-            $obj->info = "jsonRPC连接失败!请联系qzhou@turboes.com";
+            $obj->info = "jsonRPC连接失败!请联系";
             return $obj;
         }
         $err = fwrite($this->conn, json_encode(array(
