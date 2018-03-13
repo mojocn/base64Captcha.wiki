@@ -84,6 +84,7 @@ type Agrs struct {
 //需要满足以上要求
 func (t *Ip2addr) Address(agr *Agrs, res *Response) error {
 	netIp := net.ParseIP(agr.IpString)
+        //调用开源geoIp 数据库查询ip地址
 	record, err := t.db.City(netIp)
 	res.City = record.City.Names["zh-CN"]
 	res.Province = record.Subdivisions[0].Names["zh-CN"]
@@ -224,4 +225,5 @@ func main() {
 
 }
 ```
+[代码地址](https://github.com/mojocn/ip2location/tree/master/example)
 [欢迎pr/star golang-captcha](https://github.com/mojocn/base64Captcha)
