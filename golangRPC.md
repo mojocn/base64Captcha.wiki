@@ -1,3 +1,43 @@
+**请求URL：** 
+- ` https://api.turboes.com/Tbsapi/v1/ip2addr?ip=219.140.227.235`
+  
+**请求方式：**
+- GET 
+
+**参数：** 
+
+|参数名|类型|说明|
+|:-----  |:-----|-----    |
+|ip |url-qurey-string   | `可选` 要查询的ip地址,如果不传这表示当前的ip |
+
+
+ **返回示例**
+
+``` 
+{
+    "code": 0,
+    "data": {
+        "Country": "中国",
+        "Province": "湖北省",
+        "City": "武汉",
+        "ISP": "",
+        "Latitude": 30.5801,
+        "Longitude": 114.2734,
+        "TimeZone": "Asia/Shanghai"
+    }
+}
+```
+
+> json_rpc 地址: `121.40.238.123`(IP地址更快) `api.turboes.com`  端口: `3344`
+
+
+
+
+***
+
+***
+
+
 ### 第三方资源
 * [GeoIP2 Reader for Go](https://github.com/oschwald/geoip2-golang)
 * [GeoLite2 开源数据库](https://dev.maxmind.com/zh-hans/geoip/geoip2/geolite2-%E5%BC%80%E6%BA%90%E6%95%B0%E6%8D%AE%E5%BA%93/)
