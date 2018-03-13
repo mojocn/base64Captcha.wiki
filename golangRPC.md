@@ -38,7 +38,7 @@
 * [GeoIP2 Reader for Go](https://github.com/oschwald/geoip2-golang)
 * [GeoLite2 开源数据库](https://dev.maxmind.com/zh-hans/geoip/geoip2/geolite2-%E5%BC%80%E6%BA%90%E6%95%B0%E6%8D%AE%E5%BA%93/)
 
-### go标准库jsonRPC服务
+### go标准库jsonRPC服务端
 
 > Go官方提供了一个RPC库: net/rpc。包rpc提供了通过网络访问一个对象的方法的能力。服务器需要注册对象， 通过对象的类型名暴露这个服务。注册后这个对象的输出方法就可以远程调用，这个库封装了底层传输的细节，包括序列化。服务器可以注册多个不同类型的对象，但是注册相同类型的多个对象的时候回出错。
 > * 方法的类型是可输出的 (the method's type is exported)
@@ -58,7 +58,8 @@ import (
 	"os"
 	"log"
 )
-
+//返回值结构体
+//需要满足以上要求
 type Response struct {
 	Country   string
 	Province  string
@@ -72,10 +73,13 @@ type Response struct {
 type Ip2addr struct {
 	db *geoip2.Reader
 }
+//参数结构体
+//需要满足以上要求
 type Agrs struct {
 	IpString string
 }
-
+//json rpc 处理请求
+//需要满足以上要求
 func (t *Ip2addr) Address(agr *Agrs, res *Response) error {
 	netIp := net.ParseIP(agr.IpString)
 	record, err := t.db.City(netIp)
@@ -89,13 +93,16 @@ func (t *Ip2addr) Address(agr *Agrs, res *Response) error {
 }
 
 func main() {
+         //加载geoIp数据库
 	db, err := geoip2.Open("./GeoLite2-City.mmdb")
 	if err != nil {
 		log.Fatal(err)
 	}
+        //初始化jsonRPC
 	ip2addr := &Ip2addr{db}
-
+       //注册
 	rpc.Register(ip2addr)
+       //绑定端口
 	address := ":3344"
 	tcpAddr, err := net.ResolveTCPAddr("tcp", address)
 	checkError(err)
