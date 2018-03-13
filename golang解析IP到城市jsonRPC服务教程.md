@@ -225,5 +225,5 @@ func main() {
 
 }
 ```
-[代码地址](https://github.com/mojocn/ip2location/tree/master/example)
-[欢迎pr/star golang-captcha](https://github.com/mojocn/base64Captcha)
+### [代码地址](https://github.com/mojocn/ip2location/tree/master/example)
+### [欢迎pr/star golang-captcha](https://github.com/mojocn/base64Captcha)
