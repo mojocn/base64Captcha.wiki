@@ -9,18 +9,20 @@
 4. 把你的g_server的公钥添加到d_server allow_keys里面去,正确效果是 在g_server上可以免密码登陆到d_server
 5. 在gogs的仓库中设置git的post_recieve hook-脚本
 ```shell
+#!/bin/sh
+#gogs所在的g_server去ssh登陆到d_server,并在d_server执行ENDSSH之间bash命令
 ssh -T root@www.host.com <<'ENDSSH'
-      source ~/.bashrc
-      source /etc/profile
-      source ~/.bash_profile
-      project_dir="/game/ixiaofang/webSPA"
-      cd $project_dir
-      git reset --hard
-      git pull
-      cnpm install
-      npm run build
-      build_dist='/game/ixiaofang/webSPA_dist/'
-      rm -rf $build_dist
-      cp -R dist $build_dist
+      source ~/.bashrc #加载环境变量
+      source /etc/profile #加载环境变量
+      source ~/.bash_profile #加载环境变量
+      project_dir="/data/deploy/webSPA"  #代码被部署的目录
+      cd $project_dir #进入代码目录
+      git reset --hard #清理git 
+      git pull #拉取仓管最新代码
+      cnpm install #安装node依赖包
+      npm run build #编译vue
+      build_dist='/game/ixiaofang/webSPA_dist/' #编译好的目录  后面操作都是防止编译的时候静态代码不能访问
+      rm -rf $build_dist #删除之前编译好nginx指向的文件
+      cp -R dist $build_dist #复制到编译好的文件到 nginx指向的目录
 ENDSSH
 ```
