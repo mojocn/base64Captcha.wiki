@@ -7,10 +7,12 @@
 2. g_server有两个用户一个root,另外一个是gogs运行的用户也是gogs官方推荐的用户git
 3. 把你的d_server的公钥添加的你要自动部署的仓库中,配置正确的效果:登陆到d_server,使用git clone 可以面密码克隆要部署的代码
 4. 把你的g_server的公钥添加到d_server allow_keys里面去,正确效果是 在g_server上可以免密码登陆到d_server
-5. 在gogs的仓库中设置git的post_recieve hook-脚本
+5. 第一收到到d_server上执行git clone 代码
+6. 在gogs的仓库中设置git的post_recieve hook-脚本
 ```shell
 #!/bin/sh
 #gogs所在的g_server去ssh登陆到d_server,并在d_server执行ENDSSH之间bash命令
+#ENDSSH 之间的代码你可以自己根据实际情况调整
 ssh -T root@www.host.com <<'ENDSSH'
       source ~/.bashrc #加载环境变量
       source /etc/profile #加载环境变量
@@ -21,7 +23,7 @@ ssh -T root@www.host.com <<'ENDSSH'
       git pull #拉取仓管最新代码
       cnpm install #安装node依赖包
       npm run build #编译vue
-      build_dist='/game/ixiaofang/webSPA_dist/' #编译好的目录  后面操作都是防止编译的时候静态代码不能访问
+      build_dist='/data/webSPA_dist/' #编译好的目录  后面操作都是防止编译的时候静态代码不能访问
       rm -rf $build_dist #删除之前编译好nginx指向的文件
       cp -R dist $build_dist #复制到编译好的文件到 nginx指向的目录
 ENDSSH
